@@ -53,6 +53,7 @@
 
 | 文档 | 用途 |
 |---|---|
+| [柔和日常配色](design/soft-neutral-theme/README.md) | 独立浅深配色角色、选定方案与冻结的只读预览 |
 | [自动更新设计](dev/AUTO_UPDATE_DESIGN.md) | 更新源、数据保护、替换/回滚与健康检查的设计依据 |
 | [exe 版本资源分析](dev/EXE_VERSION_HINTS.md) | 标题、开发商和引擎线索的样本分析与使用边界 |
 
