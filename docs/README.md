@@ -54,6 +54,7 @@
 | 文档 | 用途 |
 |---|---|
 | [Windows 自绘窗口与系统主题](plans/WINDOWS_FRAME_THEME_PLAN.md) | 自绘窗口原生行为、DPI、系统主题及高对比度的实施设计与验收边界 |
+| [纯白交响曲主题资料核对](ui/MASHIRO_THEME_RESEARCH.md) | 本体秋冬季节、日常环境与宣传视觉的来源、证据边界和设计启示 |
 | [自动更新设计](dev/AUTO_UPDATE_DESIGN.md) | 更新源、数据保护、替换/回滚与健康检查的设计依据 |
 | [exe 版本资源分析](dev/EXE_VERSION_HINTS.md) | 标题、开发商和引擎线索的样本分析与使用边界 |
 
