@@ -1,95 +1,87 @@
 # KazariPlay 文档索引
 
-> 文档状态：2026-10-13 版本号体系重新定义（`0.x` = 初代世代、`1.0.0` = 新界面世代，当前正式版 `1.2.3`、开发线按下一版本号迭代，见 [版本策略](dev/VERSIONING.md) 与 [ADR-0001](adr/0001-version-renumbering.md)）；文档目录已按 `dev/`、`ui/`、`archive/`、`plans/` 归类（本页同步重构）。主体状态沿用 2026-10-11 记录：主界面重构（含 FR-01～FR-12 修复与复评整改 R1–R16）、主页、评分半星制已并入 `develop` 并推送 GitHub（`154ea63`）；源码 GUI/DPI 验收待补；试用三项反馈已修复（`36c17dc` 批次），待新自测包复验。2026-10-14：自动更新代码审查（UPD-REV-01～13）完成修复，纳入离线回归、冻结包受控演练与真实 GitHub 测试 Release 链路演练（含 fail-closed 拒绝）；更新提速与就绪复用已随 `1.0.0` 正式发布（真实链路复测通过；重启自动提示、硬链接备份、首启探测竞态修复均已纳入）；`1.0.1` 为应用内更新实证版本（2026-10-17 已实证通过）；2026-10-17：元数据自动匹配改为多源一致性校验（VNDB/Bangumi/月幕、中文优先、年份重制版、force 覆盖非空元数据且保留用户评分），新增 `bangumi_id`，见 [审查报告](dev/AUTO_UPDATE_CODE_REVIEW_20261014.md) 与 [提速计划](dev/AUTO_UPDATE_SPEEDUP_PLAN.md)。
->
-> 目录约定：`dev/` 工程流程与记录 · `ui/` 界面线 · `backend/`、`frontend/` 架构模块 · `plans/` 未实施方案 · `archive/` 历史记录。
->
-> 本页区分当前有效文档、历史记录和未实施方案。当前代码与运行行为以代码、测试结果和“当前有效”文档为准。
+- 用户安装与使用：[README](../README.md)。
+- 工作约定与按任务阅读入口：[AGENTS](../AGENTS.md)。
+- 领域术语：[GLOSSARY](../GLOSSARY.md)；第三方组件与许可证：[THIRD_PARTY](../THIRD_PARTY.md)。
 
-## 顶层入口
-
-| 文档 | 用途 |
-|---|---|
-| [README.md](../README.md) | 用户安装、运行、功能和当前版本说明；当前版本以 `src/kazari_play/version.py` 为准 |
-| [AGENTS.md](../AGENTS.md) | Agent/协作者工作入口、目录约定和验证命令 |
-| [GLOSSARY.md](../GLOSSARY.md) | 领域术语表（世代 / 核心号 / 预发布标识 / 自测包 / 正式发布等） |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | 总体架构：分层、核心对象、主要数据流、生命周期、前端内联机制 |
-| [adr/](adr/) | 架构决策记录（ADR），当前：[0001 版本号重新定义](adr/0001-version-renumbering.md) |
-| [overlay.md](overlay.md) | C++ overlay：管道协议、分层窗口、动画与 Python 对接 |
-| [RELEASE_NOTES.md](../RELEASE_NOTES.md) | 面向用户的版本发行说明 |
-| [THIRD_PARTY.md](../THIRD_PARTY.md) | 第三方组件和许可证说明 |
-
-## dev/ — 工程流程与记录
-
-| 文档 | 用途 |
-|---|---|
-| [DEV_RULES.md](dev/DEV_RULES.md) | 改代码、打包、提交和用户数据保护约束 |
-| [BRANCH_WORKFLOW.md](dev/BRANCH_WORKFLOW.md) | 原版 main/develop 与翻译实验分支的开发、构建和同步规则 |
-| [VERSIONING.md](dev/VERSIONING.md) | 版本编号体系（世代 / 核心号 / 自测包 / 正式发布）、唯一版本来源与历史编号映射 |
-| [PACKAGING.md](dev/PACKAGING.md) | develop 文件夹自测包的构建、隔离数据、冻结验收与合并边界 |
-| [AUTO_UPDATE_DESIGN.md](dev/AUTO_UPDATE_DESIGN.md) | 应用内自动更新设计 v0.7（GitHub API 更新源、数据保护最高原则、镜像回退、健康检查、平台接缝、实施计划）；已实施，E2 真实更新演练待首次正式发布后执行 |
-| [AUTO_UPDATE_CODE_REVIEW_20261014.md](dev/AUTO_UPDATE_CODE_REVIEW_20261014.md) | 自动更新代码审查（13 项问题，UPD-REV-01～13）；2026-10-14 已修复并纳入离线回归，真实发布资产与冻结包全流程仍待验收 |
-| [AUTO_UPDATE_SPEEDUP_PLAN.md](dev/AUTO_UPDATE_SPEEDUP_PLAN.md) | 更新提速与就绪复用实施计划（设计定稿待实施）：通道切换、就绪缓存、埋点、快速退出与真实链路验收演练 |
-| [METADATA_MATCH_FLOW.md](dev/METADATA_MATCH_FLOW.md) | 元数据匹配流程：match / unmatched / retryable / skip、未匹配区与游戏身份来源 |
-| [EXE_VERSION_HINTS.md](dev/EXE_VERSION_HINTS.md) | exe 版本资源字段探测：标题、开发商、引擎线索、34 个游戏样本与使用边界 |
-| [testing.md](dev/testing.md) | 测试分类、运行方式与改动验证建议 |
-| [CHANGELOG.md](dev/CHANGELOG.md) | 按时间记录实际开发改动和验证记录 |
-| [DEVELOPMENT_BACKLOG.md](dev/DEVELOPMENT_BACKLOG.md) | 代码审查问题、修复优先级、已确认分支方向和待定仓库事项 |
-
-## ui/ — 界面线
-
-| 文档 | 用途 |
-|---|---|
-| [MAIN_UI_REDESIGN_PLAN.md](ui/MAIN_UI_REDESIGN_PLAN.md) | 主界面设计与保护约束；主界面代码已实施，完整验收未完成；后续确认和修复状态以当前修复台账为准 |
-| [MAIN_UI_HOME_DESIGN.md](ui/MAIN_UI_HOME_DESIGN.md) | 主页设计稿 v0.3：个人化聚合仪表盘（问候/继续游玩/统计/收藏夹快捷/空库引导）；已实施并随 `develop` 推送（`154ea63`，含复评整改 R1–R16），待最终实机验收 |
-| [FRONTEND_REVIEW_REPAIR_PLAN_20261011.md](ui/FRONTEND_REVIEW_REPAIR_PLAN_20261011.md) | 主界面特性分支前端修复统一台账：`b5c8b8d` 基线、FR-01～FR-12 复现/根因/验收、原版对照、结构评价与分阶段建议；修复批次 `85e895a` 已实施并随 `develop` 推送（`154ea63`），离线回归通过，待源码 GUI/DPI 验收 |
-| [WEBVIEW2_OPTIMIZATION.md](ui/WEBVIEW2_OPTIMIZATION.md) | WebView2 参数决策、性能基线和后续优化原则 |
+本页按用途列出文档及其适用范围，不维护版本、提交或验收进度副本。进度与证据在对应记录中追溯；历史记录按其时点和产品线理解，不等同于当前实现已通过验收。
 
 ## 架构与模块
 
-面向开发者的代码结构说明（与 `main`/`develop` 原版对应）：
+| 文档 | 用途 |
+|---|---|
+| [架构总览](ARCHITECTURE.md) | 总体分层、核心对象、关键数据流与生命周期 |
+| [后端总览](backend/README.md) | 业务、数据、桥接与工具层的职责和依赖 |
+| [core](backend/core.md) | 扫描、身份键、启动、进程、匹配与截图的模块说明 |
+| [database](backend/database.md) | 数据结构、迁移机制与持久化边界 |
+| [桥接与 UISync](backend/ui-bridge.md) | js_api、任务生命周期、推送事件与前后端边界 |
+| [utils](backend/utils.md) | 路径、配置、网络客户端、标题归一化等工具说明 |
+| [元数据匹配流程](dev/METADATA_MATCH_FLOW.md) | 候选判断、结果状态、未匹配区与游戏身份来源 |
+| [前端总览](frontend/README.md) | 前端架构、构建与内联、全局模型及渲染约定 |
+| [前端模块](frontend/modules.md) | 前端模块职责、依赖与关键入口 |
+| [前端资源说明](../src/kazari_play/ui/web_assets/README.md) | TypeScript、HTML、CSS 的构建与加载约定 |
+| [Overlay 架构](overlay.md) | C++ 截图提示、命名管道协议与 Python 对接 |
+| [Overlay 构建](../overlay/README.md) | 工具链、双架构编译、运行与产物隔离 |
+| [WebView2 优化](ui/WEBVIEW2_OPTIMIZATION.md) | 启动参数取舍、性能基线与优化原则 |
+
+## 开发与发布
 
 | 文档 | 用途 |
 |---|---|
-| [backend/README.md](backend/README.md) | 后端总览与模块地图（core/database/ui/utils） |
-| [backend/core.md](backend/core.md) | core 九模块逐一：对象、方法、关键逻辑与依赖 |
-| [backend/database.md](backend/database.md) | DB schema、迁移机制与三个 repository |
-| [backend/ui-bridge.md](backend/ui-bridge.md) | WebBridge（js_api）与 UISync（刷新总线、事件域） |
-| [backend/utils.md](backend/utils.md) | 13 个工具模块（路径/配置/网络客户端/标题归一化/热键等） |
-| [frontend/README.md](frontend/README.md) | 前端架构：ts 源码、清单内联、全局模型、bridge、渲染约定 |
-| [frontend/modules.md](frontend/modules.md) | 16 个 ts 模块逐一：定位、依赖、定义 |
-| [web_assets/README.md](../src/kazari_play/ui/web_assets/README.md) | 前端 TypeScript、HTML、CSS 构建和加载约定 |
-| [overlay/README.md](../overlay/README.md) | C++ Overlay 构建、运行和命名管道协议 |
+| [工作约束](dev/DEV_RULES.md) | 用户数据保护、修改纪律、验证门禁与提交推送边界 |
+| [分支流程](dev/BRANCH_WORKFLOW.md) | 原版与实验产品线的分支协作、同步和数据兼容规则 |
+| [测试说明](dev/testing.md) | 测试入口、覆盖范围与改动验证映射 |
+| [打包说明](dev/PACKAGING.md) | 构建、隔离数据、发布资产与冻结包验证 |
+| [版本策略](dev/VERSIONING.md) | 版本编号、唯一版本来源与历史编号映射 |
 
-## plans/ — 未实施方案
+## 工作记录与决策
 
-以下文档是保留的技术方案草稿，不代表当前项目已经采用对应架构，也不属于当前构建入口：
-
-| 文档 | 状态 |
+| 文档 | 用途 |
 |---|---|
-| [CPP_REWRITE_PLAN.md](plans/CPP_REWRITE_PLAN.md) | C++ 全栈重写方案，未实施；当前项目仍使用 Python + pywebview |
-| [TAURI_MIGRATION_PLAN.md](plans/TAURI_MIGRATION_PLAN.md) | Tauri + Python sidecar 方案，未实施 |
-| [WINHOST_IMPLEMENTATION_PLAN.md](plans/WINHOST_IMPLEMENTATION_PLAN.md) | C++ WinHost + WebView2 + Python sidecar 实施方案，未实施；已归档供后续修订与分支开发 |
+| [CHANGELOG](dev/CHANGELOG.md) | 作者与 AI 的详细工作记录：时间、原因、处理、改动、验证与遗留事项 |
+| [RELEASE_NOTES](../RELEASE_NOTES.md) | 面向用户的版本变化、升级事项与已知问题 |
+| [ADR 目录](adr/) | 重要决策、备选方案、取舍与后果 |
+| [ADR-0001：版本号重新定义](adr/0001-version-renumbering.md) | 版本体系调整的背景与历史编号处理 |
+| [ADR-0002：封面模型与本地服务](adr/0002-local-http-cover-service.md) | 单文件封面模型、本地 HTTP 服务、迁移与缓存的设计取舍 |
+| [历史问题与仓库决策](dev/DEVELOPMENT_BACKLOG.md) | 审查问题、修复证据、仓库决策与遗留验证记录 |
+| [自动更新代码审查](dev/AUTO_UPDATE_CODE_REVIEW_20261014.md) | 更新器缺陷、根因、修复与受控/真实链路演练证据 |
+| [前端审查与修复记录](ui/FRONTEND_REVIEW_REPAIR_PLAN_20261011.md) | 前端问题复现、根因、修复及源码 GUI/DPI 等验收边界 |
 
-## archive/ — 历史记录
+## 设计方案与历史资料
 
-以下文档保留开发背景、修复过程和交接信息，不应覆盖当前代码或当前 README 的结论：
+### 设计与专项分析
 
-| 文档 | 说明 |
+| 文档 | 用途 |
 |---|---|
-| [TRIAL_FEEDBACK_20261007.md](archive/TRIAL_FEEDBACK_20261007.md) | develop 试用三项反馈的基线、证据、验收要求和接手边界；三项已于 `36c17dc`/`d1b30fa` 修复（层级/取消反馈/命名），底层网络取消仍按既有超时返回，待新试用包复验 |
-| [SESSION_20261008.md](archive/SESSION_20261008.md) | 2026-10-08 本轮改动说明（扫描整棵树 / 封面解耦与体验 / 搜索超时 / 候选字段勾选） |
-| [RUNTIME_20261020.md](archive/RUNTIME_20261020.md) | 2026-10-20 三次开发运行记录：34/35 游戏、31/35 匹配稳定、Kungal 封面加速与 4 个待人工确认项 |
-| [COVER_DOWNLOAD_OPTIMIZATION.md](archive/COVER_DOWNLOAD_OPTIMIZATION.md) | 元数据匹配与封面下载性能优化：封面与匹配解耦、短超时不重试、可配置与可视化 |
-| [MAIN_UI_REDESIGN_G0_TRIAGE.md](archive/MAIN_UI_REDESIGN_G0_TRIAGE.md) | 2026-10-10 G0 基线及早期实施记录；不能用其中的“已修/待做”代替 `b5c8b8d` 前端审查结论 |
-| [UI_OPTIMIZATION_DISCUSSION.md](archive/UI_OPTIMIZATION_DISCUSSION.md) | 2026-10-07 评审证据与候选建议；设计承接见主界面计划，当前修复状态见 2026-10-11 前端台账，不自动全量授权实施 |
-| [UI_REDESIGN_PLAN.md](archive/UI_REDESIGN_PLAN.md) | 已完成 UI 改造批次及历史计划 |
-| [HOOK_TRANSLATION_HANDOVER.md](archive/HOOK_TRANSLATION_HANDOVER.md) | 仅适用于历史和 feature/hook-translation，原版不提供对应源码/API |
-| [UI_REVIEW_CONTROL_PANEL_HANDOVER.md](archive/UI_REVIEW_CONTROL_PANEL_HANDOVER.md) | 2026-08 UI 审查和字幕控制面板交接记录；独立控制面板后来被合并进主设置页 |
-| [MIGRATION_PLAN.md](archive/MIGRATION_PLAN.md) | Python → C# + WebView2 方案，未实施 |
+| [自动更新设计](dev/AUTO_UPDATE_DESIGN.md) | 更新源、数据保护、替换/回滚与健康检查的设计依据 |
+| [更新提速与就绪复用](dev/AUTO_UPDATE_SPEEDUP_PLAN.md) | 下载通道、缓存复用、性能埋点与更新耗时的设计和演练记录 |
+| [主界面设计](ui/MAIN_UI_REDESIGN_PLAN.md) | 界面结构、交互设计、保护约束与验收要求 |
+| [主页设计](ui/MAIN_UI_HOME_DESIGN.md) | 主页布局、统计、快捷入口与空库引导 |
+| [exe 版本资源分析](dev/EXE_VERSION_HINTS.md) | 标题、开发商和引擎线索的样本分析与使用边界 |
 
-## 当前验证边界
+### 替代技术方案
 
-主界面在 `b5c8b8d` 审查基线的验证边界统一见 [前端修复参考](ui/FRONTEND_REVIEW_REPAIR_PLAN_20261011.md)：关键离线缺陷已修复并入 `develop`；Windows 原生 DPI、窗口拉伸、完整 GUI 和颜色矩阵仍待验收。以下为此前 develop/实验分支记录，不代表新主界面通过验收。
+`plans/` 保留技术路线比较与实施草案，不作为当前分支的构建入口；采用情况需结合原文与对应产品线确认。
 
-P0/P1 已集成到本地原版 `develop`，公共修复选择性同步实验版；两版数据、前端、源码 GUI、x64/x86 构建和管道回归通过。P2 与新产物启用只在实验版，默认使用 runtime 双架构 EXE/DLL，受控请求、日志隐私、GUI HTTPS 拒绝、toast/字幕像素和 COM 成对释放回归通过。旧实验 EXE/DLL/OBJ 保留且哈希未变，显式配置仍优先；原版运行目录不变。真实 Hook、TLS/AI 服务、独占全屏、多显示器和实际打包尚未验收，本轮未推送或更新稳定 `main`。详细结果以 [开发待办](dev/DEVELOPMENT_BACKLOG.md) 为准，运行与同步步骤见 [分支流程](dev/BRANCH_WORKFLOW.md)。
+| 文档 | 用途 |
+|---|---|
+| [C++ 重写方案](plans/CPP_REWRITE_PLAN.md) | C++ 全栈重写的路线与取舍 |
+| [Tauri 迁移方案](plans/TAURI_MIGRATION_PLAN.md) | Tauri + Python sidecar 的架构草案 |
+| [WinHost 实施方案](plans/WINHOST_IMPLEMENTATION_PLAN.md) | C++ WinHost + WebView2 + Python sidecar 的设计与实施步骤 |
+
+### 历史归档
+
+`archive/` 用于追溯开发背景、修复过程与交接证据，不替代当前模块说明。
+
+| 文档 | 用途 |
+|---|---|
+| [自测反馈交接](archive/TRIAL_FEEDBACK_20261007.md) | 进度面板、取消反馈与匹配文案问题的复现、证据和验收要求 |
+| [开发会话记录](archive/SESSION_20261008.md) | 扫描、封面解耦、搜索超时与候选字段勾选的改动记录 |
+| [开发运行记录](archive/RUNTIME_20261020.md) | 匹配结果、来源耗时、封面加速与人工确认项的实测记录 |
+| [封面下载优化](archive/COVER_DOWNLOAD_OPTIMIZATION.md) | 匹配与封面下载解耦、超时和并发控制的优化背景 |
+| [主界面 G0 排查](archive/MAIN_UI_REDESIGN_G0_TRIAGE.md) | 主界面重构的早期基线与实施记录 |
+| [UI 优化讨论](archive/UI_OPTIMIZATION_DISCUSSION.md) | 评审证据与候选建议，不自动授权全量实施 |
+| [历史 UI 改造计划](archive/UI_REDESIGN_PLAN.md) | 历史 UI 改造的设计与批次记录 |
+| [Hook/翻译交接](archive/HOOK_TRANSLATION_HANDOVER.md) | 仅适用于历史与翻译实验产品线，不表示原版提供相关能力 |
+| [字幕控制面板交接](archive/UI_REVIEW_CONTROL_PANEL_HANDOVER.md) | 实验字幕控制面板与 UI 审查的历史交接 |
+| [C# 迁移草案](archive/MIGRATION_PLAN.md) | Python → C# + WebView2 的历史方案 |
