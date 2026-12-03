@@ -1,7 +1,10 @@
 # KazariPlay 更新提速与就绪复用计划
 
-> 状态：**设计定稿，待实施**（2026-10-14 两轮问答定稿；同日追加应用方式修订（只保留手动「立即重启更新」，移除「退出时更新」）、安装残留清理、早期观察 8s、磁盘预检与验收断言 A6/A7；实施前不改代码）。实施完成后并入 [自动更新设计](AUTO_UPDATE_DESIGN.md)（v0.8）并记入 [CHANGELOG](CHANGELOG.md)。
-> 相关：[自动更新设计](AUTO_UPDATE_DESIGN.md)、[代码审查](AUTO_UPDATE_CODE_REVIEW_20261014.md)、[开发待办](DEVELOPMENT_BACKLOG.md)（DEV-UPD-01/02/03）、[术语表](../../GLOSSARY.md)。
+> 已实施计划归档（2026-12-03）：主体已实施，实施与演练证据见 §10；原决策、步骤和候选项保留，匿名 API 补验等遗留项不因归档结项。
+> 原版本同步步骤只用于追溯，当前工作约定见 [AGENTS](../../../AGENTS.md)，更新机制见 [自动更新设计](../../dev/AUTO_UPDATE_DESIGN.md)。
+>
+> 原定稿状态（2026-10-14，历史记录）：**设计定稿，待实施**（两轮问答定稿；同日追加应用方式修订（只保留手动「立即重启更新」，移除「退出时更新」）、安装残留清理、早期观察 8s、磁盘预检与验收断言 A6/A7；实施前不改代码）。实施完成后并入 [自动更新设计](../../dev/AUTO_UPDATE_DESIGN.md)（v0.8）并记入 [CHANGELOG](../../dev/CHANGELOG.md)。
+> 相关：[自动更新设计](../../dev/AUTO_UPDATE_DESIGN.md)、[代码审查](../../dev/AUTO_UPDATE_CODE_REVIEW_20261014.md)、[历史问题记录](../../dev/DEVELOPMENT_BACKLOG.md)（DEV-UPD-01/02/03）、[术语表](../../../GLOSSARY.md)。
 
 ## 1. 背景与实测事实（2026-10-14）
 
@@ -105,7 +108,7 @@
 - 下载前检查可用空间（完整包 + 解压约需 260MB）；应用前检查峰值（含 `_old` 备份约 450MB）
 - 不足时给出明确提示（需要 X MB / 可用 Y MB），不进入下载或替换阶段
 
-## 4. 实施步骤（文件级）
+## 4. 实施步骤（历史执行清单）
 
 1. **`src/kazari_play/utils/updater.py`**：D1 通道切换与排序（10s 超时、15s 单次低速检查、1 轮重试）、D2 默认清单、`update.last_good_lane` 读写、D3 `ready.json` 写入/命中/失效删除与 `check()` 重水化、`cleanup_update_cache` 保留规则、D4 下载埋点、D11 下载前空间预检
 2. **`src/kazari_play/utils/update_apply.py`**：D4 助手阶段计时；D9 确认成功时先删 `ready.json` 再清理缓存、启动自愈清理根级白名单 `*.new`；D10 早期观察窗口 20s → 8s；D11 替换前空间预检

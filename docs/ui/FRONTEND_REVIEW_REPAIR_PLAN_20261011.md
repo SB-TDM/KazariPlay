@@ -3,7 +3,7 @@
 > 状态：修复已完成并随 `develop` 推送（`154ea63`）；FR-01～FR-12 与复评整改 R1–R16 已实施、离线回归通过，源码 GUI/DPI 验收（含 V-01～V-06）待补。
 > 适用分支：`feature/main-ui-redesign`；审查代码基线：`b5c8b8ddf43faa565e0939fcf17b7b5c534315ae`。
 > 原版参照：`ee5f4e6a5d6a3a025b81476134a4c1ae5c4c0ad0`，仅用于辨别历史问题、回归和有效修复，不是界面回退目标。
-> 本文是本分支本轮前端修复的统一台账。旧设计依据见 [主界面计划](MAIN_UI_REDESIGN_PLAN.md)，早期实施记录见 [G0 分诊](../archive/MAIN_UI_REDESIGN_G0_TRIAGE.md)。冲突时，以用户后续确认、当前源码和新鲜验证结果为准。
+> 本文是本分支本轮前端修复的统一台账。旧设计依据见 [主界面计划](../archive/implemented-plans/MAIN_UI_REDESIGN_PLAN.md)，早期实施记录见 [G0 分诊](../archive/MAIN_UI_REDESIGN_G0_TRIAGE.md)。冲突时，以用户后续确认、当前源码和新鲜验证结果为准。
 
 ## 1. 使用方式与修改边界
 

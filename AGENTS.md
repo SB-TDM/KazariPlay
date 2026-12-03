@@ -23,7 +23,7 @@ Windows 视觉小说库管理与启动工具；Python 3.11 + pywebview + SQLite�
 | 前端交互、构建与内联 | [前端总览](docs/frontend/README.md)，按需查 [模块说明](docs/frontend/modules.md) |
 | 封面存储与本地服务 | [封面模型与服务决策](docs/adr/0002-local-http-cover-service.md)，结合 `core/media/cover_store.py`、`ui/services/cover_service.py`（均位于 `src/kazari_play/`） |
 | C++ overlay、管道协议与编译 | [overlay 架构](docs/overlay.md)、[构建说明](overlay/README.md) |
-| 自动更新、替换与回滚 | [更新设计](docs/dev/AUTO_UPDATE_DESIGN.md)、[提速与就绪复用](docs/dev/AUTO_UPDATE_SPEEDUP_PLAN.md)，结合 `src/kazari_play/utils/update/` |
+| 自动更新、替换与回滚 | [更新设计](docs/dev/AUTO_UPDATE_DESIGN.md)，结合 `src/kazari_play/utils/update/`；历史实施计划按文档索引追溯 |
 | 打包、发布、版本规则 | [打包说明](docs/dev/PACKAGING.md)、[版本策略](docs/dev/VERSIONING.md) |
 
 - 改动对应的验证命令见 [测试说明](docs/dev/testing.md)。其他文档按 [文档索引](docs/README.md) 定位。

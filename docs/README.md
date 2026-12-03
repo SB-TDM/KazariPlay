@@ -54,10 +54,17 @@
 | 文档 | 用途 |
 |---|---|
 | [自动更新设计](dev/AUTO_UPDATE_DESIGN.md) | 更新源、数据保护、替换/回滚与健康检查的设计依据 |
-| [更新提速与就绪复用](dev/AUTO_UPDATE_SPEEDUP_PLAN.md) | 下载通道、缓存复用、性能埋点与更新耗时的设计和演练记录 |
-| [主界面设计](ui/MAIN_UI_REDESIGN_PLAN.md) | 界面结构、交互设计、保护约束与验收要求 |
-| [主页设计](ui/MAIN_UI_HOME_DESIGN.md) | 主页布局、统计、快捷入口与空库引导 |
 | [exe 版本资源分析](dev/EXE_VERSION_HINTS.md) | 标题、开发商和引擎线索的样本分析与使用边界 |
+
+### 已实施计划归档
+
+`archive/implemented-plans/` 集中保留主体已落地的计划、设计取舍与实施证据。归档不表示所有候选项已实施或验收全部完成，原有未验证范围继续保留在记录中。
+
+| 文档 | 用途 |
+|---|---|
+| [更新提速与就绪复用](archive/implemented-plans/AUTO_UPDATE_SPEEDUP_PLAN.md) | 下载通道、缓存复用、性能埋点与更新耗时的设计和演练记录 |
+| [主界面设计](archive/implemented-plans/MAIN_UI_REDESIGN_PLAN.md) | 界面结构、交互设计、保护约束与原验收要求 |
+| [主页设计](archive/implemented-plans/MAIN_UI_HOME_DESIGN.md) | 主页布局、统计、快捷入口与空库引导的设计和实施记录 |
 
 ### 替代技术方案
 

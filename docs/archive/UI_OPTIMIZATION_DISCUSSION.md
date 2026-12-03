@@ -4,7 +4,7 @@
 >
 > 本文保存全量 UI 评审、代码建议和验收目标，供后续确定范围与优先级；示例不是已落地实现，性能预算不是实测成绩。写入文档不表示授权改代码、重打包、合并分支或发布。
 >
-> **2026-10-09 承接说明**：主界面方向已按用户确认原型整合到 [MAIN_UI_REDESIGN_PLAN.md](../ui/MAIN_UI_REDESIGN_PLAN.md) V1.1。本文的 2026-10-07 测量与代码示例保留其历史时点；主界面冲突条目以新计划 §3～§4 的替代/承接规则为准。非主界面窗口不套用原型，但相关质量要求与缺陷核验不会因此作废；独立修复须先复验并确认范围。
+> **2026-10-09 承接说明**：主界面方向已按用户确认原型整合到 [MAIN_UI_REDESIGN_PLAN.md](implemented-plans/MAIN_UI_REDESIGN_PLAN.md) V1.1。本文的 2026-10-07 测量与代码示例保留其历史时点；主界面冲突条目以新计划 §3～§4 的替代/承接规则为准。非主界面窗口不套用原型，但相关质量要求与缺陷核验不会因此作废；独立修复须先复验并确认范围。
 
 ## 一、快速诊断
 
@@ -327,6 +327,6 @@ performance.measure('library-render', 'library-render:start', 'library-render:en
 - [DEVELOPMENT_BACKLOG.md](../dev/DEVELOPMENT_BACKLOG.md) 继续作为项目主待办，本讨论草案的建议未自动转为已授权任务。
 - 工作区另有独立的 `COVER_DOWNLOAD_OPTIMIZATION.md` 草案，由其他任务维护；其中的封面耗时和网络结论不属于本次 UI 评审实测，也未作为本讨论的验收证据。
 - [UI_REDESIGN_PLAN.md](UI_REDESIGN_PLAN.md) 为历史改造记录，本次新评审不覆盖它。
-- [MAIN_UI_REDESIGN_PLAN.md](../ui/MAIN_UI_REDESIGN_PLAN.md) 为 2026-10-09 主界面整合计划；其承接矩阵逐项说明本文建议的去向，主界面冲突以确认原型为准，质量要求不因原型而自动降级。
+- [MAIN_UI_REDESIGN_PLAN.md](implemented-plans/MAIN_UI_REDESIGN_PLAN.md) 为 2026-10-09 主界面整合计划；其承接矩阵逐项说明本文建议的去向，主界面冲突以确认原型为准，质量要求不因原型而自动降级。
 
 后续按新计划 G0 核对基线、资源、工作区隔离和未复验缺陷，再分阶段实施；本文件的历史评审结果不能当成新界面生产验收成绩。
